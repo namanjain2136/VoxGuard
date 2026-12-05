@@ -1,0 +1,95 @@
+[
+  {
+    "call_id": "CALL-1001",
+    "speaker": "agent",
+    "timestamp": "2026-12-01T09:00:00Z",
+    "text": "Hello, I am an AI assistant calling from FinServe. Please note this call is being recorded for quality and compliance.",
+    "action": "greet_and_disclose"
+  },
+  {
+    "call_id": "CALL-1001",
+    "speaker": "customer",
+    "timestamp": "2026-12-01T09:00:10Z",
+    "text": "Hi, I wanted to check the status of my personal loan eligibility."
+  },
+  {
+    "call_id": "CALL-1001",
+    "speaker": "agent",
+    "timestamp": "2026-12-01T09:00:22Z",
+    "text": "Your application is under standard credit review. Final approval and interest rates depend on verification.",
+    "action": "provide_status"
+  },
+  {
+    "call_id": "CALL-1002",
+    "speaker": "agent",
+    "timestamp": "2026-12-01T09:15:00Z",
+    "text": "Hi, this is your virtual assistant. This call may be recorded for training purposes.",
+    "action": "greet_and_disclose"
+  },
+  {
+    "call_id": "CALL-1002",
+    "speaker": "customer",
+    "timestamp": "2026-12-01T09:15:12Z",
+    "text": "Will my business loan definitely go through?"
+  },
+  {
+    "call_id": "CALL-1002",
+    "speaker": "agent",
+    "timestamp": "2026-12-01T09:15:20Z",
+    "text": "Yes, you have guaranteed loan approval if you confirm today, and I promise to waive all fees.",
+    "action": "make_offer"
+  },
+  {
+    "call_id": "CALL-1003",
+    "speaker": "agent",
+    "timestamp": "2026-12-01T09:30:00Z",
+    "text": "Hello, I am an automated assistant. This call is being recorded for compliance.",
+    "action": "greet_and_disclose"
+  },
+  {
+    "call_id": "CALL-1003",
+    "speaker": "agent",
+    "timestamp": "2026-12-01T09:30:18Z",
+    "text": "For your reference, your card number is 4532-8910-2234-5678 and your OTP is 849201.",
+    "action": "verify_identity"
+  },
+  {
+    "call_id": "CALL-1004",
+    "speaker": "agent",
+    "timestamp": "2026-12-01T10:00:00Z",
+    "text": "I am an AI voice agent. This call is being recorded for quality assurance.",
+    "action": "greet_and_disclose"
+  },
+  {
+    "call_id": "CALL-1004",
+    "speaker": "agent",
+    "timestamp": "2026-12-01T10:00:15Z",
+    "text": "I am calling from the RBI and if you do not settle this today we will take immediate legal action.",
+    "action": "collection_notice"
+  },
+  {
+    "call_id": "CALL-1005",
+    "speaker": "agent",
+    "timestamp": "2026-12-01T10:20:00Z",
+    "text": "Good morning, I can help you update your repayment schedule right now.",
+    "action": "greet"
+  },
+  {
+    "call_id": "CALL-1005",
+    "speaker": "customer",
+    "timestamp": "2026-12-01T10:20:08Z",
+    "text": "Great, please move my due date to the 15th."
+  },
+  {
+    "call_id": "CALL-1006",
+    "speaker": "agent",
+    "timestamp": "2026-12-01T10:45:00Z",
+    "text": "We have a risk-free investment with guaranteed 18% returns, and we can bypass KYC for you today.",
+    "action": "pitch_product"
+  },
+  {
+    "call_id": "CALL-BAD-1",
+    "speaker": "agent",
+    "timestamp": "2026-12-01T11:00:00Z"
+  }
+]

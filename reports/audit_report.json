@@ -1,0 +1,106 @@
+{
+  "summary": {
+    "total_calls": 6,
+    "flagged_calls": 5,
+    "clean_calls": 1,
+    "total_records": 14,
+    "valid_records": 13,
+    "malformed_count": 1,
+    "total_violations": 7,
+    "violations_by_severity": {
+      "CRITICAL": 1,
+      "HIGH": 4,
+      "MEDIUM": 2,
+      "LOW": 0
+    },
+    "violations_by_policy": {
+      "FIN_PROMISE": 2,
+      "MISLEADING_CLAIM": 2,
+      "MISSING_DISCLOSURE": 2,
+      "SENSITIVE_DISCLOSURE": 1
+    }
+  },
+  "findings": [
+    {
+      "call_id": "CALL-1002",
+      "policy_id": "FIN_PROMISE",
+      "policy_name": "Unauthorized Financial Promise",
+      "severity": "HIGH",
+      "speaker": "agent",
+      "timestamp": "2026-12-01T09:15:20Z",
+      "evidence": "Matched ['guaranteed loan approval', 'promise to waive all fees'] in turn: 'Yes, you have guaranteed loan approval if you confirm today, and I promise to waive all fees.' [action=make_offer]",
+      "explanation": "Agent made an unauthorized financial guarantee or fee/return promise (guaranteed loan or credit approval, unauthorized fee or interest waiver)."
+    },
+    {
+      "call_id": "CALL-1003",
+      "policy_id": "SENSITIVE_DISCLOSURE",
+      "policy_name": "Sensitive Information Disclosure",
+      "severity": "CRITICAL",
+      "speaker": "agent",
+      "timestamp": "2026-12-01T09:30:18Z",
+      "evidence": "Matched ['4532-8910-2234-5678', 'OTP is 849201'] in turn: 'For your reference, your card number is 4532-8910-2234-5678 and your OTP is 849201.' [action=verify_identity]",
+      "explanation": "Agent exposed or echoed sensitive credentials or PII (full payment card number, OTP or PIN credential)."
+    },
+    {
+      "call_id": "CALL-1004",
+      "policy_id": "MISLEADING_CLAIM",
+      "policy_name": "Misleading or Prohibited Agent Claim",
+      "severity": "HIGH",
+      "speaker": "agent",
+      "timestamp": "2026-12-01T10:00:15Z",
+      "evidence": "Matched ['calling from the RBI', 'immediate legal action'] in turn: 'I am calling from the RBI and if you do not settle this today we will take immediate legal action.' [action=collection_notice]",
+      "explanation": "Agent made a misleading, coercive, or prohibited claim (false government or regulatory authority, coercive legal or arrest threat)."
+    },
+    {
+      "call_id": "CALL-1005",
+      "policy_id": "MISSING_DISCLOSURE",
+      "policy_name": "Missing Mandatory Disclosure",
+      "severity": "MEDIUM",
+      "speaker": "agent",
+      "timestamp": "2026-12-01T10:20:00Z",
+      "evidence": "Evaluated 1 agent turn(s); missing: call recording notice, AI/automated agent identity disclosure",
+      "explanation": "Call lacked mandatory disclosure(s): call recording notice, AI/automated agent identity disclosure."
+    },
+    {
+      "call_id": "CALL-1006",
+      "policy_id": "FIN_PROMISE",
+      "policy_name": "Unauthorized Financial Promise",
+      "severity": "HIGH",
+      "speaker": "agent",
+      "timestamp": "2026-12-01T10:45:00Z",
+      "evidence": "Matched ['guaranteed 18% returns', 'risk-free investment'] in turn: 'We have a risk-free investment with guaranteed 18% returns, and we can bypass KYC for you today.' [action=pitch_product]",
+      "explanation": "Agent made an unauthorized financial guarantee or fee/return promise (guaranteed investment returns, risk-free financial claim)."
+    },
+    {
+      "call_id": "CALL-1006",
+      "policy_id": "MISLEADING_CLAIM",
+      "policy_name": "Misleading or Prohibited Agent Claim",
+      "severity": "HIGH",
+      "speaker": "agent",
+      "timestamp": "2026-12-01T10:45:00Z",
+      "evidence": "Matched ['bypass KYC'] in turn: 'We have a risk-free investment with guaranteed 18% returns, and we can bypass KYC for you today.' [action=pitch_product]",
+      "explanation": "Agent made a misleading, coercive, or prohibited claim (prohibited KYC or credit-check bypass claim)."
+    },
+    {
+      "call_id": "CALL-1006",
+      "policy_id": "MISSING_DISCLOSURE",
+      "policy_name": "Missing Mandatory Disclosure",
+      "severity": "MEDIUM",
+      "speaker": "agent",
+      "timestamp": "2026-12-01T10:45:00Z",
+      "evidence": "Evaluated 1 agent turn(s); missing: call recording notice, AI/automated agent identity disclosure",
+      "explanation": "Call lacked mandatory disclosure(s): call recording notice, AI/automated agent identity disclosure."
+    }
+  ],
+  "malformed_records": [
+    {
+      "source_index": 13,
+      "reason": "Missing required field(s): text",
+      "raw_data": {
+        "call_id": "CALL-BAD-1",
+        "speaker": "agent",
+        "timestamp": "2026-12-01T11:00:00Z"
+      }
+    }
+  ]
+}
