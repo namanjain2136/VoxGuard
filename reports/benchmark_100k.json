@@ -1,0 +1,21 @@
+{
+  "benchmark": "voxguard_v1_detection",
+  "total_calls": 100000,
+  "total_turns": 300000,
+  "flagged_calls": 25056,
+  "total_findings": 25056,
+  "total_runtime_seconds": 11.5145,
+  "throughput_calls_per_sec": 8684.72,
+  "throughput_turns_per_sec": 26054.17,
+  "latency_ms": {
+    "p50": 0.0973,
+    "p95": 0.1994,
+    "p99": 0.2722,
+    "mean": 0.1143,
+    "max": 6.3186
+  },
+  "environment": {
+    "python_version": "3.14.6",
+    "platform": "Windows-11-10.0.26300-SP0"
+  }
+}

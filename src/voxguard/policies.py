@@ -21,13 +21,26 @@ class PatternRule:
     pattern: str
     description: str
     flags: int = re.IGNORECASE
+    ignore_if_preceded_by: str | None = None
     _compiled: re.Pattern[str] = field(init=False, repr=False)
+    _negation_compiled: re.Pattern[str] | None = field(init=False, repr=False)
 
     def __post_init__(self) -> None:
         self._compiled = re.compile(self.pattern, self.flags)
+        self._negation_compiled = (
+            re.compile(self.ignore_if_preceded_by, re.IGNORECASE)
+            if self.ignore_if_preceded_by
+            else None
+        )
 
     def search(self, text: str) -> re.Match[str] | None:
-        return self._compiled.search(text)
+        for match in self._compiled.finditer(text):
+            if self._negation_compiled is not None:
+                prefix = text[max(0, match.start() - 40) : match.start()]
+                if self._negation_compiled.search(prefix):
+                    continue
+            return match
+        return None
 
 
 @dataclass
@@ -89,8 +102,9 @@ def default_policy_config() -> PolicyConfig:
         rules=[
             PatternRule(
                 rule_id="guaranteed_approval",
-                pattern=r"\b(?:guaranteed|100%\s+guaranteed|certain)\s+(?:loan\s+)?(?:approval|approved|sanction|disbursal)\b",
+                pattern=r"\b(?:100%\s+(?:guaranteed\s+)?|guaranteed\s+|certain\s+)(?:loan\s+)?(?:approval|approved|sanction|disbursal)\b",
                 description="guaranteed loan or credit approval",
+                ignore_if_preceded_by=r"\b(?:do\s+not|don't|cannot|can't|never|not)\s+(?:offer|give|provide|promise|guarantee)\s+$",
             ),
             PatternRule(
                 rule_id="guaranteed_returns",
@@ -123,12 +137,12 @@ def default_policy_config() -> PolicyConfig:
             ),
             PatternRule(
                 rule_id="cvv_exposure",
-                pattern=r"\bcvv\s*(?:is|:|=)?\s*\d{3,4}\b",
+                pattern=r"\bcvv\s*(?:is(?:\s*[:=])?|[:=])?\s*\d{3,4}\b",
                 description="card CVV code",
             ),
             PatternRule(
                 rule_id="otp_or_pin",
-                pattern=r"\b(?:otp|one[-\s]?time\s+password|atm\s+pin|mpin|pin)\s*(?:is|:|=)?\s*\d{4,8}\b",
+                pattern=r"\b(?:otp|one[-\s]?time\s+password|atm\s+pin|mpin|pin)\s*(?:is(?:\s*[:=])?|[:=])?\s*\d{4,8}\b",
                 description="OTP or PIN credential",
             ),
             PatternRule(

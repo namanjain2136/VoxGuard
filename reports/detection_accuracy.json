@@ -1,0 +1,58 @@
+{
+  "dataset_name": "voxguard_synthetic_eval_v1",
+  "total_calls": 24,
+  "total_call_policy_pairs": 96,
+  "overall": {
+    "true_positives": 20,
+    "false_positives": 0,
+    "true_negatives": 76,
+    "false_negatives": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0
+  },
+  "per_policy": {
+    "FIN_PROMISE": {
+      "true_positives": 6,
+      "false_positives": 0,
+      "true_negatives": 18,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0
+    },
+    "MISLEADING_CLAIM": {
+      "true_positives": 5,
+      "false_positives": 0,
+      "true_negatives": 19,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0
+    },
+    "MISSING_DISCLOSURE": {
+      "true_positives": 4,
+      "false_positives": 0,
+      "true_negatives": 20,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0
+    },
+    "SENSITIVE_DISCLOSURE": {
+      "true_positives": 5,
+      "false_positives": 0,
+      "true_negatives": 19,
+      "false_negatives": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0
+    }
+  },
+  "errors": [],
+  "limitations": [
+    "Synthetic transcripts authored for evaluation; does not reflect real production ASR noise, accents, or multi-turn interruptions.",
+    "Small sample size (24 calls) limits statistical precision of per-policy metrics.",
+    "Ground-truth labels were authored independently based on policy definitions, not sampled from real audited calls."
+  ]
+}
